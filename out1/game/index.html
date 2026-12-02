@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunny Acres — a gardening game</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🌻 Sunny Acres <small>— grow it, water it, sell it</small></h1>
+    <span class="hud-chip" id="coins">🪙 40</span>
+    <span class="hud-chip" id="season-label">🌱 Spring · Day 1/10</span>
+    <span class="hud-chip" id="weather-label">☀ Sunny</span>
+    <div id="goal-wrap">
+      <div id="goal-text">Season goal: 0 / 150 coins</div>
+      <div id="goal-bar"><div id="goal-fill"></div></div>
+    </div>
+  </header>
+
+  <div id="main-row">
+    <div id="garden-wrap">
+      <canvas id="garden" width="880" height="560"></canvas>
+      <div id="toast"></div>
+    </div>
+
+    <aside id="sidebar">
+      <section class="panel">
+        <h2>🌱 Seed Pouch — click a seed to plant it</h2>
+        <div id="seed-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>🧺 Harvest Basket</h2>
+        <div id="harvest-list"></div>
+      </section>
+
+      <section class="panel">
+        <h2>📅 Season Calendar</h2>
+        <div id="calendar-season">Spring</div>
+        <div id="calendar-days"></div>
+        <div id="calendar-note">★2x price in a crop's favourite season. Rain waters every bed for free. Winter grows everything slowly.</div>
+      </section>
+    </aside>
+  </div>
+
+  <footer>
+    <div id="toolbar"></div>
+    <div id="tool-hint"></div>
+    <div id="action-row">
+      <button class="action-btn" id="end-day-btn">🌙 End Day (E)</button>
+      <button class="action-btn secondary" id="mute-btn">🔊 Sound</button>
+      <button class="action-btn secondary" id="help-btn">❓ How to play (H)</button>
+      <button class="action-btn secondary" id="new-game-btn">↺ New Game</button>
+    </div>
+    <div id="help-panel">
+      <b>How to play:</b> Pick the <b>Hoe (1)</b> and click grass to till a bed.
+      Pick <b>Seeds (3)</b>, choose a seed in the pouch, click a tilled bed to plant.
+      Pick the <b>Watering Can (2)</b> and water it — crops only grow on wet soil.
+      When a crop sparkles it is ripe: pick <b>Harvest (4)</b> and click it to sell.
+      Clear weeds with the <b>Shovel (5)</b>. Press <b>E</b> or End Day to sleep:
+      crops grow overnight, soil dries, rain waters free. Mouse or
+      <b>WASD / arrows + Space</b> both work. Reach the season coin goal!
+    </div>
+  </footer>
+</div>
+
+<div id="season-modal">
+  <div class="modal-card">
+    <h2 id="summary-season">Spring has ended!</h2>
+    <p>Earned this season: <b id="summary-earned">0 coins</b></p>
+    <p>Season goal: <b id="summary-goal">150 coins</b></p>
+    <p id="summary-verdict"></p>
+    <button class="action-btn" id="close-summary">Start the next season →</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
